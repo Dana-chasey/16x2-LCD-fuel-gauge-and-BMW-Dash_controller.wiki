@@ -1,48 +1,20 @@
 To read CAN bus messages this setup uses a [CAN bus shield from Sparkfun](https://www.sparkfun.com/products/13262)
 
+The shield itself comes with a library that includes examples of read, write and other features. For this project I modified the read example to use the following equations for extracting the fuel and energy consumption data.
 
-` 
-void loop() {
-    tCAN message;
-    long compare;
-if (mcp2515_check_message()) 
-  {
-    if (mcp2515_get_message(&message)) 
-    {
-         Serial.println(message.id,HEX);
-         switch(message.id){
-          case(0x696):
-              
-              compare = message.data[6];
-              compare *= 256;
-              negEnergy = (compare + message.data[7] - 500) / -20;
-              
-              compare = message.data[2];
-              compare *= 256;
-              energy = (compare + message.data[3] - 500) / 20;
+```
+case 0x696:
+    consumption = (message.data[2]*256 + message.data[3] - 500) / 20;
+    negConsumption = (message.data[7]*256 + message.data[8] - 500) / -20;
 
-              if(negEnergy*-1>energy){
-                energy = negEnergy;
-              }
-
-              Serial.print("Energy consumption: ");
-              Serial.println(energy);
-              Serial.println("--------------------");
-              gauge.displayEnergy(energy);
-          break;
-          case(0x374):
-               fuel = (message.data[1])/2.56;
-               Serial.print("Fuel percentage: ");
-               Serial.println(fuel);
-               Serial.println("--------------------");
-               gauge.displayFuel(fuel);
-          break;
-        }  
+    if(negConsumption*-1>consumption){
+        consumption = negConsumption;
     }
-  }
-  //Serial.print(" Energy:");
-  //Serial.println(energy);
-  //Serial.print(" Fuel:");
-  //Serial.println(fuel);
-  delay(2000);
-}`
+    gauge.displayEnergy(consumption);
+break;
+
+case 0x374:
+   power = message.data[1]/2.56;
+   gauge.displayFuel(power);
+break;
+```

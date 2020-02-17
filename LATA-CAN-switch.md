@@ -6,7 +6,13 @@ Commands for Lata switch:
 
 T1a5a000080000000000000000 
 
-T 1a5a0000 8 00 00 00 00 00 00 00 00
+T 1a5a0000 8 00 00 [00] [00] 00 00 [00] [00]
 
-This command with send a can message with an ID of 393 and 8 2byte hex pieces of data.
+This command will send a can message with an ID of 393 and 8 2byte hex pieces of data.
 These within the context of the I-miev will represent the motors power draw.
+
+T0dd0000020000
+
+T 0dd00000 2 00 [00]
+
+This command will send a CAN message detailing the current charge state

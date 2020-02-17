@@ -29,4 +29,13 @@ uint8_t prog0[8] = {                           //Custom Characters
   uint8_t prog7[8] = {
  	0x0,0xf,0xf,0xf,0xf,0xf,0xf,0x0
   };
+
+  lcd.createChar(0, prog0);           //Blank
+  lcd.createChar(1, prog1);           //Positive half
+  lcd.createChar(2, prog2);           //Full
+  lcd.createChar(3, prog3);           //Negative half
+  lcd.createChar(4, prog4);           //Negative half indictor
+  lcd.createChar(5, prog5);           //Indictor
+  lcd.createChar(6, prog6);           //Positive half indictor
+  lcd.createChar(7, prog7);           //Blank
 ```

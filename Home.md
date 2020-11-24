@@ -1,4 +1,4 @@
-Welcome to the 16x2-LCD-fuel-gauge wiki!
+Welcome to the 16x2-LCD-fuel-gauge-and-bmw-dash-controller wiki!
 
 This wiki documents the development and testing of an Arduino setup used to create a fuel gauge taking input from a Mitzubishi Imiev CAN bus 
 
